@@ -1,8 +1,3 @@
-
-nome = input("Introduza o seu nome: ")
-numero = input("Introduza o seu número de aluno: ")
-
-
 def calcular_media(notas):
     media = sum(notas) / len(notas)
     return media
@@ -37,7 +32,7 @@ def contar_excelentes(notas):
 
     return contador
 
-
+#mostrar_relatorio(notas)
 def mostrar_relatorio(notas):
     media = calcular_media(notas)
     positivas = contar_positivas(notas)
@@ -56,27 +51,14 @@ def mostrar_relatorio(notas):
     print("Número de alunos com Bom:", bons)
     print("Número de alunos com Excelente:", excelentes)
 
-
-notas = []
-
-for i in range(10):
-    nota = float(input("Introduza a classificação do aluno " + str(i + 1) + ": "))
-
-    while nota < 0 or nota > 20:
-        print("Nota inválida! Introduza uma nota entre 0 e 20.")
-        nota = float(input("Introduza novamente a classificação: "))
-
-    notas.append(nota)
-
-
-mostrar_relatorio(notas)
-
-print("\nTrabalho realizado por:", nome, "-", numero)
+    print("\nTrabalho realizado por:", nome, "-", numero)
+    print("\n Prima uma tecla para continuar...")
+    s = msvcrt.getch()
 
 
 #====
 
-import random
+
 
 # 1. Definir as funções antes de serem chamadas no menu
 def apresentar_classificacoes(lista_notas):
@@ -86,8 +68,25 @@ def apresentar_classificacoes(lista_notas):
 
 def executar_matematica():
     print("\n--- Matemática ---")
-    # Coloca aqui a lógica da opção 2
-    print("Funcionalidade de matemática em construção.")
+    import math
+    numero = float(input("Introduza um número: "))
+    print(f"Raiz Quadrada: {math.sqrt}(numero:.2f)")
+    print(f"Potência: {math.pow(numero, 2):.2f}")
+    print(f"Valor de pi: {math.pi: .2f}")
+
+# ===== Programa Principal
+import random
+import os
+import msvcrt 
+
+os.system("cls")
+
+
+
+nome = input("Introduza o seu nome: ")
+numero = input("Introduza o seu número de aluno: ")
+
+
 
 # 2. Inicializar a lista e gerar as 10 notas
 notas = []
@@ -98,6 +97,7 @@ for i in range(1, 11):
 # 3. Menu principal
 opcao = ""
 while opcao != "0":
+    # os.system("cls")
     print("\n========= MENU PRINCIPAL =========")
     print("1 - Classificações")
     print("2 - Matemática")
